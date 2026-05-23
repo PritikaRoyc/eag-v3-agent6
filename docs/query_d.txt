@@ -1,0 +1,92 @@
+[05/23/26 13:07:11] INFO     Processing request of type            server.py:727
+                             ListToolsRequest                                   
+[05/23/26 13:07:16] INFO     Processing request of type            server.py:727
+                             CallToolRequest                                    
+
+─── iter 1 ───
+[memory.read] 0 hits
+[perception] [open] Search for 'Python asyncio best practices'
+[perception] [open] Read the top 3 results
+[perception] [open] Extract common advice
+[perception] [open] Present a short numbered list of the agreed-upon advice
+[decision] TOOL_CALL: web_search({'max_results': 5, 'query': 'Python asyncio best practices'})
+[action] → [artifact art:2764479778c88489, 9835 bytes] preview: {
+  "title": "Asyncio Best Practices and Common Pitfalls",
+  "url":
+
+─── iter 2 ───
+[memory.read] 1 hits
+[perception] [done] Search for 'Python asyncio best practices'
+[perception] [open] Read the top 3 results  attach=art:2764479778c88489
+[perception] [open] Extract common advice
+[perception] [open] Present a short numbered list of the agreed-upon advice
+[attach] art:2764479778c88489
+[decision] ANSWER: **Top 3 search results for “Python asyncio best practices”:**
+
+1. **Asyncio Best Practices and Common Pitfalls** – https://shanechang.com/p/python-asyncio-best-practices-pitfalls  
+   *Snippet:* “Lear
+
+─── iter 3 ───
+[memory.read] 1 hits
+[perception] [done] Search for 'Python asyncio best practices'
+[perception] [done] Read the top 3 results  attach=art:2764479778c88489
+[perception] [open] Extract common advice  attach=art:2764479778c88489
+[perception] [open] Present a short numbered list of the agreed-upon advice
+[attach] art:2764479778c88489
+[decision] ANSWER: ERROR calling gateway: Server error '503 Service Unavailable' for url 'http://localhost:8101/v1/chat'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+
+─── iter 4 ───
+[memory.read] 1 hits
+[perception] [done] Search for 'Python asyncio best practices'
+[perception] [done] Read the top 3 results
+[perception] [open] Extract common advice  attach=art:2764479778c88489
+[perception] [open] Present a short numbered list of the agreed-upon advice
+[attach] art:2764479778c88489
+[decision] ANSWER: ERROR calling gateway: Server error '503 Service Unavailable' for url 'http://localhost:8101/v1/chat'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+
+─── iter 5 ───
+[memory.read] 1 hits
+[perception] [done] Search for 'Python asyncio best practices'
+[perception] [done] Read the top 3 results
+[perception] [open] Extract common advice  attach=art:2764479778c88489
+[perception] [open] Present a short numbered list of the agreed-upon advice
+[attach] art:2764479778c88489
+[decision] ANSWER: Based on the provided documentation and community guidelines, here is the common advice for working with Python's `asyncio` library:
+
+1.  **Use `asyncio.run()` as the Entry Point:** Always use `asynci
+
+─── iter 6 ───
+[memory.read] 1 hits
+[perception] [done] Search for 'Python asyncio best practices'
+[perception] [done] Read the top 3 results
+[perception] [done] Extract common advice
+[perception] [done] Present a short numbered list of the agreed-upon advice
+
+[done] all 4 goals satisfied
+FINAL: **Top 3 search results for “Python asyncio best practices”:**
+
+1. **Asyncio Best Practices and Common Pitfalls** – https://shanechang.com/p/python-asyncio-best-practices-pitfalls  
+   *Snippet:* “Learn the essential best practices and avoid common mistakes when working with Python's asyncio library… Use `asyncio.run()` as your main entry point, prefer async context managers, and handle cancellation gracefully.”
+
+2. **Asyncio best practices – Async‑SIG – Discussions on Python.org** – https://discuss.python.org/t/asyncio-best-practices/12576  
+   *Snippet:* “A community‑driven catalogue of patterns for writing asynchronous code… Covers proper async/await usage, avoiding long‑running loops in coroutines, and leveraging tasks for better scheduling.”
+
+3. **Developing with asyncio — Python 3.14.5 documentation** – https://docs.python.org/3/library/asyncio-dev.html  
+   *Snippet:* “Official documentation listing common pitfalls and best‑practice guidelines… Includes sections on debug mode, concurrency, running blocking code, and asynchronous generator best practices.”
+
+ERROR calling gateway: Server error '503 Service Unavailable' for url 'http://localhost:8101/v1/chat'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+
+ERROR calling gateway: Server error '503 Service Unavailable' for url 'http://localhost:8101/v1/chat'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503
+
+Based on the provided documentation and community guidelines, here is the common advice for working with Python's `asyncio` library:
+
+1.  **Use `asyncio.run()` as the Entry Point:** Always use `asyncio.run()` to start your main coroutine. This function handles the proper setup and teardown of the event loop and ensures that resources are cleaned up correctly when the program finishes or encounters an exception.
+2.  **Avoid Blocking the Event Loop:** Do not run long-running synchronous code or blocking I/O operations directly inside an `async` function, as this will halt the entire event loop. For heavy computations or blocking calls, offload the work to a separate thread or process, or break the task into smaller chunks scheduled on the loop.
+3.  **Use Tasks for Concurrency:** Simply calling `await` on multiple coroutines sequentially will result in synchronous execution. To achieve true concurrency, use `asyncio.create_task()` or `asyncio.gather()` to schedule multiple coroutines to run on the event loop simultaneously.
+4.  **Manage Resources with Context Managers:** Prefer using `async with` (async context managers) for managing resources like network connections or file handles to ensure they are closed properly, even if errors occur.
+5.  **Enable Debug Mode During Development:** Use `asyncio`'s debug mode (e.g., by passing `debug=True` to `asyncio.run()` or setting the `PYTHONASYNCIODEBUG` environment variable) to catch common mistakes, such as never-awaited coroutines or tasks that take too long to execute.
+6.  **Handle Cancellation Gracefully:** Always be prepared to catch `asyncio.CancelledError` within your tasks to perform necessary cleanup before the task terminates.

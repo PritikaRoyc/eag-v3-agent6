@@ -108,7 +108,7 @@ PRIOR GOALS:
 
     if first_unfinished and first_unfinished.attach_artifact_id is None:
         text_lower = first_unfinished.text.lower()
-        safety_keywords = {"synthesise", "synthesize", "extract", "list the", "compare", "decide", "summarise", "summarize"}
+        safety_keywords = {"synthesise", "synthesize", "extract", "list", "compare", "decide", "summarise", "summarize"}
         if any(kw in text_lower for kw in safety_keywords):
             art_hits = [hit for hit in hits if hit.artifact_id]
             if art_hits:
