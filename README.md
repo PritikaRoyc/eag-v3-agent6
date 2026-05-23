@@ -490,4 +490,4 @@ Based on the provided documentation and community guidelines, here is the common
 
 ## Demo Video
 
-[Link to YouTube Walkthrough (Placeholder)](https://www.youtube.com/watch?v=placeholder)
+[YouTube Walkthrough](https://youtu.be/Vu4JI3qqKB4)
