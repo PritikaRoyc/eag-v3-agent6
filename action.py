@@ -35,12 +35,12 @@ async def execute(session: ClientSession, tool_call: ToolCall, artifacts: Artifa
     for k in ("path", "url", "file_path"):
         val = tool_call.arguments.get(k)
         if isinstance(val, str) and val.startswith("art:"):
-            return f"ERROR: artifact handle passed as path/url: {val}. Use ATTACHED ARTIFACTS section.", None
+            return (f"ERROR: artifact handle passed as path/url: {val}. Use ATTACHED ARTIFACTS section.", None)
 
     res = await session.call_tool(tool_call.name, arguments=tool_call.arguments)
     text = "".join(getattr(b, "text", "") for b in getattr(res, "content", []))
     text_bytes = text.encode("utf-8")
     if len(text_bytes) > ARTIFACT_THRESHOLD_BYTES:
         art_id = artifacts.put(text_bytes, content_type="text/plain", source=tool_call.name, descriptor=f"Outcome of {tool_call.name}")
-        return f"[artifact {art_id}, {len(text_bytes)} bytes] preview: {text[:300]}", art_id
-    return text, None
+        return (f"[artifact {art_id}, {len(text_bytes)} bytes] preview: {text[:300]}", art_id)
+    return (text, None)
