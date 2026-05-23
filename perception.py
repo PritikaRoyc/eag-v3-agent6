@@ -23,7 +23,7 @@ class PerceptionGoal(BaseModel):
 class PerceptionOutput(BaseModel):
     goals: list[PerceptionGoal]
 
-def observe(query: str, hits: list[MemoryItem], history: list[dict], prior_goals: list[Goal], run_id: str) -> Observation:
+async def observe(query: str, hits: list[MemoryItem], history: list[dict], prior_goals: list[Goal], run_id: str) -> Observation:
     # 1. Build artifact menu
     art_menu_lines = []
     menu_art_ids = []
@@ -60,14 +60,14 @@ PRIOR GOALS:
 
     # 4. Gateway call
     try:
-        res = asyncio.run(chat(
+        res = await chat(
             messages=[{"role": "user", "content": prompt}],
             system=SYSTEM_PROMPT,
             response_format={"type": "json_schema", "schema": PerceptionOutput.model_json_schema()},
             auto_route="perception",
             provider="g",
             temperature=1.0
-        ))
+        )
         parsed = res.get("parsed")
         if not parsed:
             parsed = json.loads(res.get("text", "{}"))

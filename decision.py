@@ -12,7 +12,7 @@ Rules:
 - Strings starting with "art:" are internal artifact handles, not file paths or URLs. Never pass them as tool arguments. If you need artifact bytes, they will be provided in the ATTACHED ARTIFACTS section.
 - For extraction, listing, comparison, selection goals, answers must be substantive: at least three sentences or a numbered list with concrete items. Do not return meta-answers like 'the page has been fetched'."""
 
-def next_step(goal: Goal, hits: list[MemoryItem], attached: list[tuple[str, bytes]], history: list[dict], mcp_tools: list[dict]) -> DecisionOutput:
+async def next_step(goal: Goal, hits: list[MemoryItem], attached: list[tuple[str, bytes]], history: list[dict], mcp_tools: list[dict]) -> DecisionOutput:
     # 2. User prompt sections
     memory_hits_str = "\n".join(f"- {h.descriptor}" for h in hits) if hits else "(none)"
     history_compressed = json.dumps(history[-8:], indent=2)
@@ -38,14 +38,14 @@ ATTACHED ARTIFACTS:
 
     # 3. Gateway call
     try:
-        res = asyncio.run(chat(
+        res = await chat(
             messages=[{"role": "user", "content": prompt}],
             system=SYSTEM_PROMPT,
             tools=mcp_tools,
             tool_choice="auto",
             auto_route="decision",
             temperature=0.3
-        ))
+        )
     except Exception as e:
         return DecisionOutput(answer=f"ERROR calling gateway: {e}")
 

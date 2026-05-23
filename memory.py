@@ -95,15 +95,16 @@ class Memory:
         self._save()
         return item
 
-    def remember(self, raw_text: str, *, source: str, run_id: str, goal_id: str | None = None) -> MemoryItem | None:
+    async def remember(self, raw_text: str, *, source: str, run_id: str, goal_id: str | None = None) -> MemoryItem | None:
         try:
-            res = asyncio.run(chat(
+            res = await chat(
                 messages=[{"role": "user", "content": raw_text}],
                 system="Classify this user text. If it contains a durable fact (name, date, address, identity), kind=fact. If it expresses a stated preference, kind=preference. If it's purely a request with no information to remember, return kind=none.",
                 response_format={"type": "json_schema", "schema": MemoryClassification.model_json_schema()},
                 auto_route="memory",
-                provider="g"
-            ))
+                provider="g",
+                temperature=1.0
+            )
             parsed = res.get("parsed")
             if not parsed:
                 parsed = json.loads(res.get("text", "{}"))
