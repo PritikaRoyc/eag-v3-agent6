@@ -45,12 +45,9 @@ async def load_tools(session) -> list[dict]:
         if hasattr(schema, "model_dump"):
             schema = schema.model_dump()
         mcp_tools.append({
-            "type": "function",
-            "function": {
-                "name": tool.name,
-                "description": tool.description or "",
-                "parameters": schema
-            }
+            "name": tool.name,
+            "description": tool.description or "",
+            "input_schema": schema
         })
     return mcp_tools
 
