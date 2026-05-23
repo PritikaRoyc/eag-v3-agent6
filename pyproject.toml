@@ -1,0 +1,17 @@
+[project]
+name = "agent6"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.14.3",
+    "crawl4ai>=0.8.6",
+    "ddgs>=9.14.4",
+    "httpx>=0.28.1",
+    "lxml>=5.4.0",
+    "mcp>=1.27.1",
+    "pydantic>=2",
+    "python-dotenv>=1.2.2",
+    "tavily-python>=0.7.24",
+]
